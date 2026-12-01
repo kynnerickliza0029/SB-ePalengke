@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sign in or create an SB ePalengke account to shop local products in San Benito."
+    />
+    <meta name="theme-color" content="#f6faf7" />
+    <title>SB ePalengke | Fresh from San Benito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+
+  </head>
+  <body class="signin-page">
+    <div
+      class="site-splash d-flex flex-column align-items-center justify-content-center"
+      id="signin-splash"
+      role="status"
+      aria-live="polite"
+    >
+      <img
+        src="assets/image-ecc5e25d91747685189efcfbf6ff329346a8ce00.png"
+        alt="SB ePalengke logo"
+      />
+      <p id="signin-splash-message">Welcome to SB ePalengke</p>
+    </div>
+
+    <div class="backdrop" aria-hidden="true">
+      <div class="backdrop-hero"></div>
+      <div class="backdrop-about">
+        <div>
+          <h2>ABOUT US</h2>
+          <p>
+            Discover the modern market shopping experience with fresh produce, local vendors,
+            and delectable prepared foods.
+          </p>
+        </div>
+        <img
+          src="assets/image-8f31d4b46edd28a7f1acbdbf2db9905a2005e310.jpg"
+          alt=""
+        />
+      </div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SB ePalengke home">
+        <img
+          src="assets/image-ecc5e25d91747685189efcfbf6ff329346a8ce00.png"
+          alt="SB ePalengke logo"
+        />
+        <span class="brand-name">SB <span>ePalengke</span></span>
+      </a>
+      <nav class="primary-nav collapse" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About us</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="index.html#delivery">Delivery</a>
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#price-board">E-Price Board</a>
+      </nav>
+      <div class="account-actions">
+        <a class="login-link" href="#login-form" aria-current="page">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" />
+            <path
+              d="M4.5 21a7.5 7.5 0 0 1 15 0"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+          Login
+        </a>
+        <button
+          class="cart-button"
+          id="open-cart"
+          type="button"
+          aria-label="Open shopping cart"
+          aria-haspopup="dialog"
+        >
+          <svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32" fill="none">
+            <path
+              d="M3 5h4l3.2 16.2h15.2L29 10H9"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="12.5" cy="26.5" r="1.8" fill="currentColor" />
+            <circle cx="24" cy="26.5" r="1.8" fill="currentColor" />
+          </svg>
+        </button>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+          data-bs-toggle="collapse"
+          data-bs-target="#primary-nav"
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="sign-in-card" aria-labelledby="card-title">
+        <div class="card-brand">
+          <img
+            src="assets/image-ecc5e25d91747685189efcfbf6ff329346a8ce00.png"
+            alt="SB ePalengke logo"
+          />
+          <h1 id="card-title">SB <span>ePalengke</span></h1>
+          <p class="location">San Benito, Surigao del Norte</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Account options">
+          <button
+            class="tab"
+            id="login-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="login-panel"
+          >
+            Login
+          </button>
+          <button
+            class="tab"
+            id="signup-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="login-panel"
+            tabindex="-1"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <div id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+          <div class="welcome">
+            <h2 id="welcome-title">Welcome back</h2>
+            <p id="welcome-copy">
+              Log in to your account to save favorites, track orders, and checkout faster.
+            </p>
+          </div>
+
+          <div class="guest-panel">
+            <span class="guest-panel-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.6" />
+                <path d="m16 16 4 4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <strong>Browse as guest</strong>
+              <p>
+                <a href="index.html#shop">View products and prices without logging in.</a>
+                You can sign in later before checkout.
+              </p>
+            </div>
+          </div>
+
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="field" id="name-field" hidden>
+              <label for="full-name">Full name</label>
+              <div class="input-wrap">
+                <input id="full-name" name="name" autocomplete="name" placeholder="Enter your name" />
+              </div>
+            </div>
+
+            <div class="field" id="account-role-field" hidden>
+              <label for="account-role">Account type</label>
+              <div class="input-wrap"><select id="account-role" name="account-role"><option value="customer">Customer</option><option value="vendor">Vendor applicant</option></select></div>
+            </div>
+            <div id="vendor-fields" hidden>
+              <div class="field"><label for="business-name">Business name</label><div class="input-wrap"><input id="business-name" name="business-name" maxlength="80" placeholder="Registered or shop name" /></div></div>
+              <div class="field"><label for="business-category">Business category</label><div class="input-wrap"><select id="business-category" name="business-category"><option value="">Choose a category</option><option>Vegetables</option><option>Fruits</option><option>Meat &amp; Poultry</option><option>Seafood</option><option>Rice &amp; Grains</option><option>Groceries</option><option>Other</option></select></div></div>
+              <div class="field"><label for="vendor-phone">Contact number</label><div class="input-wrap"><input id="vendor-phone" name="vendor-phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Contact number" /></div></div>
+              <div class="field"><label for="business-address">Business address</label><div class="input-wrap"><input id="business-address" name="business-address" maxlength="160" placeholder="Business address in San Benito" /></div></div>
+              <div class="field"><label for="vendor-documents">Supporting documents (PDF/JPG/PNG, max 10 MB each)</label><div class="input-wrap"><input id="vendor-documents" name="vendor-documents" type="file" accept="application/pdf,image/jpeg,image/png" multiple /></div></div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <div class="input-wrap">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 5h18v14H3V5Zm9 7 7-5H5l7 5Zm-7 5h14V9l-7 5-7-5v8Z" />
+                </svg>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8h14v-8a2 2 0 0 0-2-2ZM10 7a2 2 0 1 1 4 0v2h-4V7Zm3 8.7V17h-2v-1.3a2 2 0 1 1 2 0Z" />
+                </svg>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  minlength="8"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M3 3l18 18M10.6 10.7a2 2 0 0 0 2.7 2.7M9.9 5.2A10.7 10.7 0 0 1 12 5c5.5 0 9 7 9 7a15 15 0 0 1-3 3.8M6.2 6.3C4.1 7.7 3 12 3 12s3.5 7 9 7a10 10 0 0 0 3.1-.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="field" id="confirm-field" hidden>
+              <label for="confirm-password">Confirm password</label>
+              <div class="input-wrap">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8h14v-8a2 2 0 0 0-2-2ZM10 7a2 2 0 1 1 4 0v2h-4V7Z" />
+                </svg>
+                <input
+                  id="confirm-password"
+                  name="confirm-password"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Confirm your password"
+                />
+              </div>
+            </div>
+
+            <div class="form-options" id="form-options">
+              <label class="remember-option">
+                <input type="checkbox" name="remember" />
+                Remember me
+              </label>
+              <a class="text-link" href="#forgot-password" id="forgot-link">Forgot password?</a>
+            </div>
+
+            <button class="submit-button" id="submit-button" type="submit">Login</button>
+            <div class="form-message" id="form-message" role="status" hidden>
+              <strong>ⓘ Note</strong>
+              <span id="form-message-text"></span>
+              <button
+                class="form-message-action"
+                id="signup-login-button"
+                type="button"
+                hidden
+              >
+                Go to Login
+              </button>
+            </div>
+          </form>
+
+          <div class="divider" id="social-divider">or Login with</div>
+          <div class="social-buttons" id="social-buttons">
+            <button class="social-button" type="button" data-provider="Google">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 48 48">
+                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z" />
+                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.5H5.8v5.3A20 20 0 0 0 24 44Z" />
+                <path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3Z" />
+                <path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3c1.6-4.9 6.1-8.5 11.4-8.5Z" />
+              </svg>
+              Google
+            </button>
+            <button class="social-button" type="button" data-provider="Facebook">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#1877F2"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.7-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.8v8h3.7Z" /></svg>
+              Facebook
+            </button>
+          </div>
+          <p class="signup-prompt" id="signup-prompt">
+            <span id="signup-copy">Don't have an account?</span>
+            <button type="button" data-switch-tab="signup">Sign Up</button>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+      <div class="drawer-header">
+        <h2 id="cart-title">Your cart</h2>
+        <button class="close-cart" id="close-cart" type="button" aria-label="Close cart">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items" aria-live="polite"></div>
+      <a class="checkout-link" href="index.html#shop">Continue shopping</a>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

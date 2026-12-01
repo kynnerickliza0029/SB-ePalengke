@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Shop fresh produce, seafood, meat, rice, and groceries from local vendors in San Benito."
+    />
+    <meta name="theme-color" content="#f6faf7" />
+    <title>SB ePalengke | Fresh from San Benito</title>
+    <script>
+      document.documentElement.classList.add("customer-session-pending");
+      let role = null;
+      let email = null;
+      try {
+        role = sessionStorage.getItem("sb-epalengke-auth-role");
+        email = sessionStorage.getItem("sb-epalengke-auth-email");
+      } catch {
+        role = null;
+      }
+      if (role === "admin") {
+        window.location.replace("admin-home.html");
+      } else if (role === "vendor") {
+        window.location.replace("vendor-home.html");
+      } else if (role === "customer" && email) {
+        document.documentElement.classList.remove("customer-session-pending");
+      } else {
+        window.location.replace("sign-in.html");
+      }
+    </script>
+    <style>
+      html.customer-session-pending body { visibility: hidden; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+  
+  </head>
+  <body>
+    <div
+      class="site-splash d-flex flex-column align-items-center justify-content-center"
+      id="site-splash"
+      role="status"
+      aria-live="polite"
+    >
+      <img
+        src="assets/image-ecc5e25d91747685189efcfbf6ff329346a8ce00.png"
+        alt="SB ePalengke logo"
+      />
+      <p id="splash-message">Welcome to SB ePalengke</p>
+    </div>
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <header class="topbar has-mobile-sidebar">
+          <a class="brand" href="login-home.html" aria-label="SB ePalengke home">
+            <img
+              src="assets/image-ecc5e25d91747685189efcfbf6ff329346a8ce00.png"
+              alt="SB ePalengke logo"
+            />
+            <span class="brand-name">SB <span>ePalengke</span></span>
+          </a>
+
+          <nav class="primary-nav collapse" id="primary-nav" aria-label="Main navigation">
+            <a href="#home" aria-current="page">Home</a>
+            <a href="#about">About us</a>
+            <a href="#contact">Contact us</a>
+            <a href="#delivery">Delivery</a>
+            <a href="#shop">Shop</a>
+            <a href="#price-board">E-Price Board</a>
+          </nav>
+
+          <div class="account-actions">
+            <div class="account-menu-wrap">
+              <a class="login-link" id="account-link" href="#account-dropdown" aria-label="Open account menu">
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" />
+                  <path
+                    d="M4.5 21a7.5 7.5 0 0 1 15 0"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Account
+              </a>
+              <div class="account-dropdown" id="account-dropdown" role="menu" aria-label="Account menu" hidden>
+                <button type="button" role="menuitem" data-account-action="profile">My Profile</button>
+                <button type="button" role="menuitem" data-account-action="orders">My Orders</button>
+                <button type="button" role="menuitem" data-account-action="edit">Edit Profile</button>
+                <button type="button" role="menuitem" data-account-action="settings">Settings</button>
+                <button type="button" role="menuitem" data-account-action="logout">Logout</button>
+              </div>
+            </div>
+            <button
+              class="cart-button"
+              id="open-cart"
+              type="button"
+              aria-label="Open shopping cart"
+              aria-haspopup="dialog"
+            >
+              <svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32" fill="none">
+                <path
+                  d="M3 5h4l3.2 16.2h15.2L29 10H9"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="12.5" cy="26.5" r="1.8" fill="currentColor" />
+                <circle cx="24" cy="26.5" r="1.8" fill="currentColor" />
+              </svg>
+              <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+            </button>
+            <button
+              class="menu-toggle"
+              id="menu-toggle"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-controls="mobile-sidebar"
+              aria-expanded="false"
+            >
+              <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </header>
+        <aside
+          class="mobile-sidebar"
+          id="mobile-sidebar"
+          aria-label="Mobile navigation"
+          aria-hidden="true"
+        >
+          <a class="mobile-sidebar-brand" href="#home">
+            <img
+              src="assets/image-ecc5e25d91747685189efcfbf6ff329346a8ce00.png"
+              alt=""
+            />
+            <span>SB ePalengke<small>Local marketplace</small></span>
+          </a>
+          <p class="mobile-sidebar-label">Menu</p>
+          <nav class="mobile-sidebar-links" aria-label="Mobile main navigation">
+            <a class="active" href="#home" aria-current="page">Home</a>
+            <a href="#about">About us</a>
+            <a href="#contact">Contact us</a>
+            <a href="#delivery">Delivery</a>
+            <a href="#shop">Shop</a>
+            <a href="#price-board">E-Price Board</a>
+          </nav>
+          <p class="mobile-sidebar-label">Account</p>
+          <div class="mobile-sidebar-links mobile-sidebar-account">
+            <button type="button" data-sidebar-account-action="profile">
+              Profile
+            </button>
+            <button type="button" data-sidebar-account-action="settings">
+              Settings
+            </button>
+            <button type="button" data-sidebar-cart>
+              My Cart <span id="mobile-cart-count">0</span>
+            </button>
+            <button type="button" data-sidebar-account-action="logout">
+              Logout
+            </button>
+          </div>
+        </aside>
+        <button
+          class="mobile-sidebar-backdrop"
+          id="mobile-sidebar-backdrop"
+          type="button"
+          aria-label="Close navigation"
+          hidden
+        ></button>
+
+        <div class="hero-tools">
+          <form class="search-bar" id="search-form" role="search">
+            <svg
+              class="search-icon"
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2" />
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input
+              id="product-search"
+              type="search"
+              placeholder="Search vegetables, fruits, meat, fish, rice, groceries..."
+              aria-label="Search products"
+            />
+          </form>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">San Benito, Siargao Island, Surigao del Norte</p>
+          <h1 id="hero-title">Fresh from the market,<br />delivered to your door</h1>
+          <p class="hero-description">
+            Browse local vegetables, fruits, meat, fish, rice, and groceries, then add your picks
+            to the cart.
+          </p>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-inner">
+          <div class="about-copy">
+            <h2 id="about-title">ABOUT US</h2>
+            <p>
+              Discover the modern market shopping experience, where you’ll find the unparalleled
+              range of artisanal and ethnic products, fresh produce, and delectable prepared foods.
+            </p>
+            <p class="about-extra">
+              Explore categories for daily needs in San Benito, Surigao del Norte. Vendor listings,
+              prices, and service arrangements await confirmation.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" />
+                  <path d="m5 8 2 2 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Direct-to-Consumer Pricing
+              </li>
+              <li>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" />
+                  <path d="m5 8 2 2 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Discover local vendors
+              </li>
+              <li>
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" />
+                  <path d="m5 8 2 2 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Browse products from approved vendors
+              </li>
+            </ul>
+            <a class="button-primary" href="#shop">Learn More</a>
+          </div>
+          <div class="about-visual">
+            <img
+              src="assets/image-8f31d4b46edd28a7f1acbdbf2db9905a2005e310.jpg"
+              alt="Community building in San Benito"
+              loading="lazy"
+            />
+            <h3>Rooted in San Benito</h3>
+            <p>Supporting the community of San Benito, Surigao del Norte.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="market" id="shop" aria-label="Shop local products">
+        <div class="market-inner">
+          <section class="market-section" aria-labelledby="categories-title">
+            <p class="section-kicker">Shop by category</p>
+            <h2 class="section-heading" id="categories-title">Fresh picks from San Benito</h2>
+            <div class="category-grid" aria-label="Filter products by category">
+              <button class="category-card" type="button" data-category="vegetables" aria-pressed="false">
+                <span class="category-icon" aria-hidden="true">♧</span>
+                <strong>Vegetables</strong>
+                <small>Leafy greens, root crops, &amp; daily harvest</small>
+              </button>
+              <button class="category-card" type="button" data-category="fruits" aria-pressed="false">
+                <span class="category-icon" aria-hidden="true">◉</span>
+                <strong>Fruits</strong>
+                <small>Seasonal fruits and local favorites</small>
+              </button>
+              <button class="category-card" type="button" data-category="meat" aria-pressed="false">
+                <span class="category-icon" aria-hidden="true">◉</span>
+                <strong>Meat &amp; Poultry</strong>
+                <small>Fresh cuts and market-ready packs</small>
+              </button>
+              <button class="category-card" type="button" data-category="seafood" aria-pressed="false">
+                <span class="category-icon" aria-hidden="true">♧</span>
+                <strong>Seafood</strong>
+                <small>Fresh catch and market favorites</small>
+              </button>
+              <button class="category-card" type="button" data-category="rice" aria-pressed="false">
+                <span class="category-icon" aria-hidden="true">⊗</span>
+                <strong>Rice &amp; Grains</strong>
+                <small>Local rice, grains, and pantry staples</small>
+              </button>
+            </div>
+          </section>
+
+          <section class="market-section" id="price-board" aria-labelledby="products-title">
+            <p class="section-kicker">Featured products</p>
+            <h2 class="section-heading" id="products-title">Best picks for today</h2>
+            <div class="product-grid" id="product-grid">
+              <p class="empty-state" id="empty-state">No approved vendor products are available yet.</p>
+            </div>
+          </section>
+
+          <section class="market-section" aria-labelledby="promotions-title">
+            <p class="section-kicker">Promotions</p>
+            <h2 class="section-heading" id="promotions-title">Promotional offers</h2>
+            <div class="promo-grid"><p class="form-status">Vendor promotions will appear here when available.</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-main">
+        <div class="footer-about">
+          <p class="footer-brand">SB ePalengke</p>
+          <p class="footer-copy" id="delivery">
+            A digital public market service for San Benito, Surigao del Norte. Browse local
+            products, choose your fulfillment method, and support local goods. Delivery
+            arrangements must be confirmed with your local vendor.
+          </p>
+          <div class="newsletter">
+            <h3>Market Updates</h3>
+            <p>Subscription service awaiting confirmation.</p>
+            <form class="newsletter-form" id="newsletter-form">
+              <input
+                id="newsletter-email"
+                type="email"
+                placeholder="Your Email Address"
+                aria-label="Your email address"
+                required
+              />
+              <button type="submit">subscribe</button>
+            </form>
+            <p class="form-status" id="newsletter-status" aria-live="polite"></p>
+          </div>
+        </div>
+        <nav class="footer-column" aria-label="Quick links">
+          <h3>Quick Links</h3>
+          <a href="#home">Home</a>
+          <a href="#about">About us</a>
+          <a href="#contact">Contact us</a>
+          <a href="#delivery">Delivery</a>
+          <a href="#shop">Shop</a>
+          <a href="#price-board">E-Price Board</a>
+        </nav>
+        <div class="footer-column">
+          <h3>Account</h3>
+          <p>Manage your profile and settings from the account menu above.</p>
+        </div>
+        <div class="footer-social">
+          <h2 class="social-title">Follow Us</h2>
+          <div class="social-links" aria-label="Social networks">
+            <a href="https://www.facebook.com/" aria-label="Facebook"> 
+              <img
+                src="https://img.icons8.com/?size=100&id=118497&format=png&color=000000"
+                alt="Facebook logo"
+                width="30"
+              />
+            </a>
+            <a href="https://www.google.com/" aria-label="Google"> 
+              <img
+                src="https://img.icons8.com/?size=100&id=17949&format=png&color=000000"
+                alt="Google logo"
+                width="30"
+              />
+            </a>
+            <a href="https://www.apple.com/" aria-label="Apple"> 
+              <img
+                src="https://img.icons8.com/?size=100&id=17843&format=png&color=000000"
+                alt="Apple logo"
+                width="30"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SB ePalengke.com.ph San Benito, Surigao del Norte.</span>
+        <nav class="legal-links" aria-label="Legal information">
+          <a href="#terms" data-info="terms">Terms &amp; Condition</a>
+          <a href="#shipping" data-info="shipping">Shipping Policy</a>
+          <a href="#privacy" data-info="privacy">Privacy Policy</a>
+          <a href="#refund" data-info="refund">Refund Policy</a>
+          <a href="#contact">Contact Us</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-title"
+      hidden
+    >
+      <div class="drawer-header">
+        <h2 id="cart-title">Your cart</h2>
+        <button class="icon-button" id="close-cart" type="button" aria-label="Close cart">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items" aria-live="polite"></div>
+      <button class="button-primary checkout-link" id="checkout-button" type="button">Checkout</button>
+    </aside>
+
+    <dialog class="dialog" id="info-dialog" aria-labelledby="info-title">
+      <h2 id="info-title"></h2>
+      <p id="info-copy"></p>
+      <button class="button-primary" id="close-info" type="button">Close</button>
+    </dialog>
+
+    <dialog class="dialog account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
+      <h2 id="account-dialog-title"></h2>
+      <section id="account-orders-view" hidden><h3>Recent orders</h3><div id="customer-orders-list" aria-live="polite">Loading your orders?</div></section>
+      <section id="account-profile-view" hidden>
+        <p><strong>Name:</strong> <span id="account-profile-name"></span></p>
+        <p><strong>Email:</strong> <span id="account-profile-email"></span></p>
+      </section>
+      <form id="account-profile-form" hidden>
+        <label for="account-name-input">Name</label>
+        <input id="account-name-input" name="name" type="text" autocomplete="name" required maxlength="80" />
+        <button class="button-primary" type="submit">Save profile</button>
+      </form>
+      <form id="account-settings-form" hidden>
+        <label class="account-setting-option">
+          <input id="market-updates-setting" name="market-updates" type="checkbox" />
+          <span>Email me market updates</span>
+        </label>
+        <button class="button-primary" type="submit">Save settings</button>
+      </form>
+      <p class="form-status" id="account-dialog-status" aria-live="polite"></p>
+      <button class="button-secondary" id="close-account-dialog" type="button">Close</button>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

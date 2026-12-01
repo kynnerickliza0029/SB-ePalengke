@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6faf7" />
+    <meta
+      name="description"
+      content="SB ePalengke administrator dashboard for platform operations."
+    />
+    <title>Admin Dashboard | SB ePalengke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin-styles.css" />
+    <script>
+      document.documentElement.classList.add("admin-session-pending");
+    </script>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="sidebar" id="admin-sidebar" aria-label="Admin navigation">
+        <a class="brand" href="#overview">
+          <img
+            src="assets/image-ecc5e25d91747685189efcfbf6ff329346a8ce00.png"
+            alt="SB ePalengke"
+          />
+          <span class="brand-title"
+            >SB ePalengke<span>Admin console</span></span
+          >
+        </a>
+        <p class="side-label">Workspace</p>
+        <nav class="side-nav">
+          <a class="side-link active" href="#overview"
+            ><i class="bi bi-grid-1x2"></i>Overview</a
+          >
+          <a class="side-link" href="#vendors"
+            ><i class="bi bi-shop"></i>Vendors<span
+              class="nav-count"
+              id="sidebar-pending"
+              >2</span
+            ></a
+          >
+          <a class="side-link" href="#orders"
+            ><i class="bi bi-receipt"></i>Orders</a
+          >
+          <a class="side-link" href="#products"
+            ><i class="bi bi-box-seam"></i>Products &amp; categories</a
+          >
+          <a class="side-link" href="#customers"
+            ><i class="bi bi-people"></i>Customers</a
+          >
+          <a class="side-link" href="#reports"
+            ><i class="bi bi-bar-chart-line"></i>Sales reports</a
+          >
+          <a class="side-link" href="#activity"
+            ><i class="bi bi-activity"></i>Platform activity</a
+          >
+        </nav>
+        <p class="side-label">System</p>
+        <nav class="side-nav">
+          <a class="side-link" href="#activity"
+            ><i class="bi bi-gear"></i>Settings &amp; updates</a
+          >
+          <a class="side-link" href="index.html"
+            ><i class="bi bi-arrow-left-circle"></i>Back to website</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="admin-profile">
+            <span class="avatar">AD</span>
+            <span
+              ><strong>Administrator</strong
+              ><small>Platform administrator</small></span
+            >
+            <button
+              class="btn btn-link btn-sm ms-auto p-1 text-white-50"
+              id="account-options"
+              type="button"
+              aria-label="Account options"
+              title="Account menu"
+            >
+              <i class="bi bi-three-dots-vertical"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <button
+        id="sidebar-backdrop"
+        type="button"
+        aria-label="Close navigation"
+      ></button>
+
+      <div class="main-area">
+        <header class="topbar">
+          <button
+            class="top-action mobile-menu"
+            id="menu-toggle"
+            type="button"
+            aria-label="Open navigation"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="topbar-title">
+            <strong>Admin dashboard</strong>
+            <small>San Benito, Surigao del Norte</small>
+          </div>
+          <label class="global-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input
+              id="global-search"
+              type="search"
+              placeholder="Search vendors, orders, customers..."
+              aria-label="Search dashboard records"
+            />
+          </label>
+          <div class="dropdown">
+            <button
+              class="top-action"
+              id="notification-menu"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Notifications"
+            >
+              <i class="bi bi-bell"></i><span class="notification-dot"></span>
+            </button>
+            <div
+              class="dropdown-menu dropdown-menu-end p-2"
+              aria-labelledby="notification-menu"
+              style="width: 280px"
+            >
+              <div
+                class="d-flex justify-content-between align-items-center px-2 py-1"
+              >
+                <strong class="small">Notifications</strong
+                ><span
+                  class="badge text-bg-success rounded-pill"
+                  id="notification-count"
+                  >3 new</span
+                >
+              </div>
+              <a class="dropdown-item rounded py-2" href="#vendors"
+                ><i class="bi bi-shop me-2 text-success"></i
+                ><span id="notification-vendors"
+                  >2 vendor applications need review</span
+                ></a
+              >
+              <a class="dropdown-item rounded py-2" href="#orders"
+                ><i class="bi bi-receipt me-2 text-primary"></i><span id="notification-orders">0 open orders</span></a
+              >
+              <a class="dropdown-item rounded py-2" href="#reports"
+                ><i class="bi bi-graph-up-arrow me-2 text-warning"></i>Sales report updates from completed orders</a
+              >
+            </div>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section
+            id="overview"
+            class="section-anchor"
+            aria-labelledby="page-title"
+          >
+            <div class="page-heading">
+              <div>
+                <h1 id="page-title">Platform overview</h1>
+                <p>
+                  Monitor marketplace performance and manage day-to-day
+                  operations.
+                </p>
+              </div>
+              <div class="date-chip">
+                <i class="bi bi-calendar3"></i><span id="current-date"></span>
+              </div>
+            </div>
+            <div class="stats-grid" aria-label="Platform summary">
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span>Approved vendors</span
+                  ><span class="stat-icon"><i class="bi bi-shop"></i></span>
+                </div>
+                <div class="stat-value" id="approved-vendor-count">0</div>
+                <div class="stat-note">Loading vendor accounts</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span>Pending applications</span
+                  ><span class="stat-icon"
+                    ><i class="bi bi-person-check"></i
+                  ></span>
+                </div>
+                <div class="stat-value" id="pending-vendor-count">0</div>
+                <div class="stat-note">Awaiting your review</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span>Registered customers</span
+                  ><span class="stat-icon"><i class="bi bi-people"></i></span>
+                </div>
+                <div class="stat-value">0</div>
+                <div class="stat-note">Loading customer accounts</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span>Today's orders</span
+                  ><span class="stat-icon"
+                    ><i class="bi bi-bag-check"></i
+                  ></span>
+                </div>
+                <div class="stat-value">0</div>
+                <div class="stat-note">Loading order records</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span>Today's sales</span
+                  ><span class="stat-icon"
+                    ><i class="bi bi-cash-stack"></i
+                  ></span>
+                </div>
+                <div class="stat-value">Loading</div>
+                <div class="stat-note">Loading completed sales</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top">
+                  <span>Active products</span
+                  ><span class="stat-icon"><i class="bi bi-box-seam"></i></span>
+                </div>
+                <div class="stat-value" id="active-product-count">0</div>
+                <div class="stat-note">Loading products</div>
+              </article>
+            </div>
+          </section>
+
+          <div class="dashboard-grid">
+            <section
+              class="panel section-anchor"
+              id="reports"
+              aria-labelledby="sales-heading"
+            >
+              <div class="panel-header">
+                <div>
+                  <h2 id="sales-heading">Sales performance</h2>
+                  <p>Marketplace revenue over the last 7 days</p>
+                </div>
+                <a class="subtle-link" href="#daily-report"
+                  >View report <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+              <div class="panel-body">
+                <div class="sales-summary">
+                  <strong>Loading</strong><span>Connecting to live order records</span>
+                </div>
+                <div
+                  class="sales-chart"
+                  role="img"
+                  aria-label="Bar chart showing daily sales from Monday to Sunday"
+                >
+                  <div class="chart-column">
+                    <div class="chart-bar" style="height: 4%"></div>
+                  </div>
+                  <div class="chart-column">
+                    <div class="chart-bar" style="height: 4%"></div>
+                  </div>
+                  <div class="chart-column">
+                    <div class="chart-bar" style="height: 4%"></div>
+                  </div>
+                  <div class="chart-column">
+                    <div class="chart-bar" style="height: 4%"></div>
+                  </div>
+                  <div class="chart-column">
+                    <div class="chart-bar" style="height: 4%"></div>
+                  </div>
+                  <div class="chart-column">
+                    <div class="chart-bar" style="height: 4%"></div>
+                  </div>
+                  <div class="chart-column today">
+                    <div class="chart-bar" style="height: 4%"></div>
+                  </div>
+                </div>
+                <div class="chart-labels">
+                  <span>Mon</span><span>Tue</span><span>Wed</span
+                  ><span>Thu</span><span>Fri</span><span>Sat</span
+                  ><span>Sun</span>
+                </div>
+              </div>
+            </section>
+            <section class="panel" aria-labelledby="attention-heading">
+              <div class="panel-header">
+                <div>
+                  <h2 id="attention-heading">Needs attention</h2>
+                  <p>Items that may need your action</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="quick-list">
+                  <a class="quick-item" href="#vendors"
+                    ><span class="quick-icon"
+                      ><i class="bi bi-person-plus"></i
+                    ></span>
+                    <div>
+                      <strong>Vendor applications</strong
+                      ><small>Review new sellers</small>
+                    </div>
+                    <span class="quick-number" id="attention-vendors"
+                      >2</span
+                    ></a
+                  >
+                  <a class="quick-item" href="#orders"
+                    ><span class="quick-icon"
+                      ><i class="bi bi-hourglass-split"></i
+                    ></span>
+                    <div>
+                      <strong>Orders to fulfill</strong
+                      ><small>Awaiting vendor action</small>
+                    </div>
+                    <span class="quick-number">0</span></a
+                  >
+                  <a class="quick-item" href="#products"
+                    ><span class="quick-icon"
+                      ><i class="bi bi-exclamation-circle"></i
+                    ></span>
+                    <div>
+                      <strong>Low-stock products</strong
+                      ><small>Check inventory levels</small>
+                    </div>
+                    <span class="quick-number">0</span></a
+                  >
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section
+            class="panel content-panel section-anchor"
+            id="vendors"
+            aria-labelledby="vendors-heading"
+          >
+            <div class="panel-header">
+              <div>
+                <h2 id="vendors-heading">Vendor applications</h2>
+                <p>Review and decide on new marketplace sellers.</p>
+              </div>
+              <div class="toolbar">
+                <input
+                  class="table-search"
+                  data-filter-table="vendor-table"
+                  type="search"
+                  placeholder="Search vendors"
+                  aria-label="Search vendor applications"
+                /><a class="subtle-link d-none d-sm-inline" href="#vendors"
+                  >All applications <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table admin-table" id="vendor-table">
+                <thead>
+                  <tr>
+                    <th>Applicant</th>
+                    <th>Business name</th>
+                    <th>Category</th>
+                    <th>Applied</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody><tr><td colspan="6" class="empty-row">Loading vendor applications...</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section
+            class="panel content-panel section-anchor"
+            id="orders"
+            aria-labelledby="orders-heading"
+          >
+            <div class="panel-header">
+              <div>
+                <h2 id="orders-heading">Recent orders &amp; transactions</h2>
+                <p>Latest customer orders across the platform.</p>
+              </div>
+              <div class="toolbar">
+                <select
+                  class="select-control"
+                  id="order-status-filter"
+                  aria-label="Filter orders by status"
+                >
+                  <option value="">All statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Preparing">Preparing</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option></select
+                ><a class="subtle-link d-none d-sm-inline" href="#orders"
+                  >All orders <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table admin-table" id="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Placed</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr><td colspan="7" class="empty-row">Loading orders...</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section
+            class="panel content-panel section-anchor"
+            id="products"
+            aria-labelledby="products-heading"
+          >
+            <div class="panel-header">
+              <div>
+                <h2 id="products-heading">Product listings</h2>
+                <p>
+                  Review vendor-submitted listings and enforce marketplace
+                  policies. Only approved vendors can create or manage their own
+                  products.
+                </p>
+              </div>
+              <div class="toolbar">
+                <input
+                  class="table-search"
+                  data-filter-table="products-table"
+                  type="search"
+                  placeholder="Search products"
+                  aria-label="Search products"
+                />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table admin-table" id="products-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Vendor</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Policy actions</th>
+                  </tr>
+                </thead>
+                <tbody id="products-body"><tr><td colspan="7" class="empty-row">Loading products...</td></tr></tbody>
+              </table>
+            </div>
+            <div class="panel-body border-top">
+              <div
+                class="d-flex justify-content-between align-items-center flex-wrap gap-2"
+              >
+                <div>
+                  <h3 class="mb-1" style="font-size: 24px; font-weight: 700">
+                    Manage categories
+                  </h3>
+                  <p class="mb-0 text-secondary" style="font-size: 14px">
+                    Add or remove product categories from the catalog.
+                  </p>
+                </div>
+              </div>
+              <div class="category-list mt-3" id="category-list"><span class="text-secondary small">Loading categories...</span></div>
+              <form class="add-category-form" id="category-form">
+                <input
+                  class="form-control form-control-sm"
+                  id="new-category"
+                  required
+                  maxlength="35"
+                  placeholder="New category name"
+                  aria-label="New category name"
+                />
+                <button class="btn-admin" type="submit">
+                  <i class="bi bi-plus-lg"></i>Add
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <section
+            class="panel content-panel section-anchor"
+            id="customers"
+            aria-labelledby="customers-heading"
+          >
+            <div class="panel-header">
+              <div>
+                <h2 id="customers-heading">Customer directory</h2>
+                <p>View customer accounts and recent order activity.</p>
+              </div>
+              <div class="toolbar">
+                <input
+                  class="table-search"
+                  data-filter-table="customers-table"
+                  type="search"
+                  placeholder="Search customers"
+                  aria-label="Search customers"
+                /><a class="subtle-link d-none d-sm-inline" href="#customers"
+                  >All customers <i class="bi bi-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table admin-table" id="customers-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Contact</th>
+                    <th>Joined</th>
+                    <th>Total orders</th>
+                    <th>Total spent</th>
+                    <th>Account</th>
+                  </tr>
+                </thead>
+                <tbody><tr><td colspan="6" class="empty-row">Loading customer accounts...</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section
+            class="panel content-panel section-anchor"
+            id="daily-report"
+            aria-labelledby="report-heading"
+          >
+            <div class="panel-header">
+              <div>
+                <h2 id="report-heading">Daily sales report</h2>
+                <p>Sales and transaction totals for the selected period.</p>
+              </div>
+              <div class="report-controls">
+                <select
+                  class="select-control"
+                  id="report-period"
+                  aria-label="Report period"
+                >
+                  <option value="Today">Today</option>
+                  <option value="Last 7 days">Last 7 days</option>
+                  <option value="This month">This month</option></select
+                ><button class="btn-admin" id="export-report" type="button">
+                  <i class="bi bi-download"></i>Export CSV
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table admin-table" id="report-table">
+                <thead>
+                  <tr>
+                    <th>Period</th>
+                    <th>Orders</th>
+                    <th>Gross sales</th>
+                    <th>Refunds</th>
+                    <th>Net sales</th>
+                    <th>Transactions</th>
+                  </tr>
+                </thead>
+                <tbody><tr><td id="report-period-label">Loading</td><td>0</td><td>&#8369;0.00</td><td>&#8369;0.00</td><td>&#8369;0.00</td><td>0 completed</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel content-panel section-anchor" id="activity" aria-labelledby="activity-heading">
+            <div class="panel-header"><div><h2 id="activity-heading">Platform activity</h2><p>Recent registrations and customer orders.</p></div><span class="status active">Live</span></div>
+            <div class="panel-body"><div class="activity-list"><p class="text-secondary mb-0">Loading platform activity...</p></div></div>
+          </section>
+          <footer
+            class="py-4 text-center text-secondary"
+            style="font-size: 20px"
+          >
+            SB ePalengke Admin Console · San Benito, Siargao Island
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div
+        id="admin-toast"
+        class="toast align-items-center border-0 text-bg-success"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body" id="toast-message">Done.</div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

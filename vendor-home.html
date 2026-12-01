@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6faf7" />
+    <meta name="description" content="Manage your approved SB ePalengke vendor shop and orders." />
+    <title>Vendor Dashboard | SB ePalengke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="admin-styles.css" />
+    <script>
+      document.documentElement.classList.add("admin-session-pending");
+    </script>
+  </head>
+  <body>
+    <div class="admin-shell" id="vendor-dashboard">
+      <aside class="sidebar" id="vendor-sidebar" aria-label="Vendor navigation">
+        <a class="brand" href="#overview">
+          <img src="assets/image-ecc5e25d91747685189efcfbf6ff329346a8ce00.png" alt="SB ePalengke" />
+          <span class="brand-title">SB ePalengke<span>Vendor console</span></span>
+        </a>
+        <p class="side-label">Workspace</p>
+        <nav class="side-nav">
+          <a class="side-link active" href="#overview"><i class="bi bi-grid-1x2"></i>Overview</a>
+          <a class="side-link" href="#products"><i class="bi bi-box-seam"></i>My products</a>
+          <a class="side-link" href="#orders"><i class="bi bi-receipt"></i>My orders</a>
+        </nav>
+        <p class="side-label">Account</p>
+        <nav class="side-nav">
+          <a class="side-link" href="index.html"><i class="bi bi-arrow-left-circle"></i>Back to website</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="admin-profile">
+            <span class="avatar"><i class="bi bi-shop"></i></span>
+            <span><strong id="vendor-name">Vendor</strong><small id="vendor-email">Approved seller</small></span>
+            <button class="btn btn-link btn-sm ms-auto p-1 text-white-50" id="vendor-logout" type="button" aria-label="Sign out" title="Sign out"><i class="bi bi-box-arrow-right"></i></button>
+          </div>
+        </div>
+      </aside>
+      <button id="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
+      <div class="main-area">
+        <header class="topbar">
+          <button class="top-action mobile-menu" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><i class="bi bi-list"></i></button>
+          <div class="topbar-title"><strong>Vendor dashboard</strong><small>Manage your own shop and customer orders</small></div>
+          <label class="global-search"><i class="bi bi-search" aria-hidden="true"></i><input id="vendor-global-search" type="search" placeholder="Search my products and orders..." aria-label="Search vendor records" /></label>
+          <a class="top-action" href="index.html" aria-label="Visit marketplace"><i class="bi bi-shop-window"></i></a>
+        </header>
+        <main class="page-content">
+          <section id="overview" class="section-anchor" aria-labelledby="vendor-title">
+            <div class="page-heading">
+              <div><h1 id="vendor-title">Your shop overview</h1><p>New orders appear here automatically. You can only manage your own listings and orders.</p></div>
+              <div class="date-chip"><i class="bi bi-calendar3"></i><span id="vendor-date"></span></div>
+            </div>
+            <div class="stats-grid vendor-stats">
+              <article class="stat-card"><div class="stat-top"><span>Active products</span><span class="stat-icon"><i class="bi bi-box-seam"></i></span></div><div class="stat-value" id="vendor-active-products">0</div><div class="stat-note">Your published listings</div></article>
+              <article class="stat-card"><div class="stat-top"><span>Open orders</span><span class="stat-icon"><i class="bi bi-bag-check"></i></span></div><div class="stat-value" id="vendor-open-orders">0</div><div class="stat-note">Awaiting your action</div></article>
+              <article class="stat-card"><div class="stat-top"><span>Completed sales</span><span class="stat-icon"><i class="bi bi-cash-stack"></i></span></div><div class="stat-value" id="vendor-completed-sales">&#8369;0.00</div><div class="stat-note">From completed orders</div></article>
+            </div>
+          </section>
+          <section class="panel content-panel section-anchor" id="products" aria-labelledby="products-heading">
+            <div class="panel-header"><div><h2 id="products-heading">My products</h2><p>Add or update products in your own catalog.</p></div></div>
+            <div class="panel-body">
+              <form id="vendor-product-form" class="vendor-product-form">
+                <div><label for="product-name" class="form-label">Product name</label><input class="form-control" id="product-name" maxlength="80" required /></div>
+                <div><label for="product-category" class="form-label">Category</label><select class="form-select" id="product-category" required><option value="">Choose</option><option>Vegetables</option><option>Fruits</option><option>Meat &amp; Poultry</option><option>Seafood</option><option>Rice &amp; Grains</option><option>Groceries</option><option>Other</option></select></div>
+                <div><label for="product-price" class="form-label">Price (&#8369;)</label><input class="form-control" id="product-price" type="number" min="0.01" step="0.01" required /></div>
+                <div><label for="product-unit" class="form-label">Unit</label><input class="form-control" id="product-unit" maxlength="25" placeholder="kg, bundle, piece" required /></div>
+                <div><label for="product-stock" class="form-label">Stock</label><input class="form-control" id="product-stock" type="number" min="0" step="1" required /></div>
+                <div class="vendor-form-actions"><button class="btn-admin btn-approve" type="submit" id="vendor-product-submit"><i class="bi bi-plus-lg"></i> Add product</button><button class="btn-admin" type="button" id="product-cancel-edit" hidden>Cancel edit</button></div>
+              </form>
+            </div>
+            <div class="table-wrap"><table class="table admin-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody id="vendor-products-body"><tr><td colspan="6" class="empty-row">Loading your products...</td></tr></tbody></table></div>
+          </section>
+          <section class="panel content-panel section-anchor" id="orders" aria-labelledby="orders-heading">
+            <div class="panel-header"><div><h2 id="orders-heading">My orders</h2><p>Orders from customers for your products, updated in real time.</p></div></div>
+            <div class="table-wrap"><table class="table admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="vendor-orders-body"><tr><td colspan="6" class="empty-row">Loading your orders...</td></tr></tbody></table></div>
+          </section>
+          <footer class="py-4 text-center text-secondary">SB ePalengke Vendor Console &middot; San Benito, Siargao Island</footer>
+        </main>
+      </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="vendor-toast" class="toast align-items-center border-0 text-bg-success" role="status" aria-live="polite" aria-atomic="true"><div class="d-flex"><div class="toast-body" id="vendor-toast-message">Ready.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

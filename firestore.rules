@@ -1,0 +1,119 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.get('admin', false) == true
+        || (request.auth.token.get('email', '') == 'admin@sbepalengke.com'
+          && request.auth.token.get('email_verified', false) == true)
+        || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+      );
+    }
+
+    function userData(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+
+    function isApprovedVendor(uid) {
+      return signedIn()
+        && request.auth.uid == uid
+        && userData(uid).role == 'vendor'
+        && userData(uid).status == 'approved';
+    }
+
+    match /users/{uid} {
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && ((request.resource.data.role == 'customer' && request.resource.data.status == 'active')
+          || (request.resource.data.role == 'vendor' && request.resource.data.status == 'pending')
+          || (request.resource.data.role == 'vendor'
+            && exists(/databases/$(database)/documents/vendorApplications/$(uid))
+            && get(/databases/$(database)/documents/vendorApplications/$(uid)).data.vendorUid == uid
+            && request.resource.data.status == get(/databases/$(database)/documents/vendorApplications/$(uid)).data.status
+            && request.resource.data.status in ['pending', 'approved', 'rejected'])
+          || (request.resource.data.role == 'admin'
+            && (request.auth.token.get('admin', false) == true
+              || (request.auth.token.get('email', '') == 'admin@sbepalengke.com'
+                && request.auth.token.get('email_verified', false) == true))));
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'updatedAt']))
+        || (signedIn() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/vendorApplications/$(uid))
+          && get(/databases/$(database)/documents/vendorApplications/$(uid)).data.vendorUid == uid
+          && request.resource.data.role == 'vendor'
+          && request.resource.data.status == get(/databases/$(database)/documents/vendorApplications/$(uid)).data.status
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'status', 'updatedAt']));
+      allow delete: if isAdmin();
+    }
+
+    match /vendorApplications/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.vendorUid == uid
+        && request.resource.data.status == 'pending';
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow update, delete: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if isAdmin() || resource.data.status == 'active'
+        || (signedIn() && resource.data.vendorUid == request.auth.uid);
+      allow create: if isApprovedVendor(request.resource.data.vendorUid)
+        && request.resource.data.status == 'active'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.stock is int
+        && request.resource.data.stock >= 0
+        && request.resource.data.category is string
+        && request.resource.data.unit is string;
+      allow update: if isAdmin() || (signedIn()
+        && resource.data.vendorUid == request.auth.uid
+        && isApprovedVendor(request.auth.uid)
+        && request.resource.data.vendorUid == resource.data.vendorUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'category', 'price', 'unit', 'stock', 'status', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.stock is int
+        && request.resource.data.stock >= 0);
+      allow delete: if isAdmin() || (signedIn()
+        && resource.data.vendorUid == request.auth.uid
+        && isApprovedVendor(request.auth.uid));
+    }
+
+    match /orders/{orderId} {
+      allow create: if false;
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.customerUid == request.auth.uid)
+        || (signedIn() && resource.data.vendorUid == request.auth.uid
+          && isApprovedVendor(request.auth.uid));
+      allow update: if isAdmin() || (signedIn()
+        && resource.data.vendorUid == request.auth.uid
+        && isApprovedVendor(request.auth.uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && ((resource.data.status == 'pending' && request.resource.data.status in ['preparing', 'cancelled'])
+          || (resource.data.status == 'preparing' && request.resource.data.status in ['completed', 'cancelled'])));
+      allow delete: if isAdmin();
+    }
+
+    match /mail/{mailId} {
+      allow create: if isAdmin();
+      allow read, update, delete: if false;
+    }
+  }
+}
